@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>TikTok connected · Faceology Social</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header><a class="brand" href="../../">FACEOLOGY</a></header>
+<main>
+  <div id="ok" class="card" hidden>
+    <h1>เชื่อม TikTok สำเร็จ ✅</h1>
+    <p>กดปุ่มด้านล่างเพื่อคัดลอกรหัส แล้วนำไปใส่ตามที่ Claude บอก<br>
+    <span class="muted">รหัสนี้ใช้ได้ครั้งเดียวและหมดอายุในไม่กี่นาที · One-time code, expires in a few minutes.</span></p>
+    <span id="code" class="code"></span>
+    <button id="copy" type="button">คัดลอกรหัส · Copy code</button>
+    <p id="copied" class="muted" hidden>คัดลอกแล้ว ✓</p>
+  </div>
+  <div id="err" class="card" hidden>
+    <h1>เชื่อมไม่สำเร็จ</h1>
+    <p id="errmsg"></p>
+  </div>
+  <div id="none" class="card">
+    <h1>Faceology Social</h1>
+    <p>This page receives the sign-in response from TikTok.</p>
+  </div>
+</main>
+<script>
+  const p = new URLSearchParams(location.search);
+  const code = p.get('code'), error = p.get('error');
+  if (code) {
+    document.getElementById('none').hidden = true;
+    document.getElementById('ok').hidden = false;
+    document.getElementById('code').textContent = code;
+    document.getElementById('copy').onclick = async () => {
+      await navigator.clipboard.writeText(code);
+      document.getElementById('copied').hidden = false;
+    };
+  } else if (error) {
+    document.getElementById('none').hidden = true;
+    document.getElementById('err').hidden = false;
+    document.getElementById('errmsg').textContent = error + ': ' + (p.get('error_description') || '');
+  }
+</script>
+</body>
+</html>
