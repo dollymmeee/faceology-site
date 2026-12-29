@@ -30,7 +30,7 @@
 </main>
 <script>
   const p = new URLSearchParams(location.search);
-  const code = p.get('code'), error = p.get('error');
+  const code = p.get('code') || p.get('auth_code'), error = p.get('error');
   if (code) {
     document.getElementById('none').hidden = true;
     document.getElementById('ok').hidden = false;
